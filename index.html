@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRUG SKILLS - Comprehensive Study Guide</title>
+    <style>
+        /* --- CSS VARIABLES & THEMES --- */
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --accent: #0d6efd;
+            --accent-hover: #0b5ed7;
+            --border-color: #dee2e6;
+            --code-bg: #e9ecef;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --header-height: 140px;
+            --nav-height: 60px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #333333;
+            --code-bg: #2d2d2d;
+            --shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { box-sizing: border-box; transition: background-color 0.3s, color 0.3s; }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER & EFFECTS --- */
+        header {
+            background: var(--bg-secondary);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            position: relative;
+            box-shadow: var(--shadow);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightning-title {
+            font-size: 2.5rem; /* Adjusted for better mobile fit */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            animation: flashLightning 1.5s infinite;
+            cursor: default;
+            line-height: 1.2;
+        }
+
+        @keyframes flashLightning {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                color: var(--text-primary);
+                text-shadow: none;
+            }
+            20%, 24%, 55% {
+                color: #fff;
+                text-shadow: 0 0 10px #fff, 0 0 20px #0ff, 0 0 40px #0ff;
+            }
+        }
+
+        .rgb-author {
+            font-size: 1rem;
+            margin-top: 10px;
+            font-weight: 700;
+            display: inline-block;
+            animation: rgbTwinkle 3s infinite alternate;
+        }
+
+        @keyframes rgbTwinkle {
+            0% { color: #ff0000; text-shadow: 0 0 5px #ff0000; }
+            25% { color: #00ff00; text-shadow: 0 0 5px #00ff00; }
+            50% { color: #0000ff; text-shadow: 0 0 5px #0000ff; }
+            75% { color: #ffff00; text-shadow: 0 0 5px #ffff00; }
+            100% { color: #ff00ff; text-shadow: 0 0 5px #ff00ff; }
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: none; /* Hidden on desktop */
+        }
+
+        /* --- CONTROLS BAR --- */
+        .controls-bar {
+            position: sticky;
+            top: 0;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+
+        .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .btn.active { background: var(--accent); color: #fff; }
+
+        /* --- LAYOUT --- */
+        .container {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background: var(--bg-secondary);
+            padding: 2rem 1rem;
+            border-right: 1px solid var(--border-color);
+            height: calc(100vh - var(--header-height) - var(--nav-height));
+            overflow-y: auto;
+            position: sticky;
+            top: calc(var(--header-height) + var(--nav-height));
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        aside nav ul { list-style: none; padding: 0; }
+        aside nav a {
+            display: block;
+            padding: 0.8rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        aside nav a:hover, aside nav a.active-link {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* --- CONTENT STYLING --- */
+        h1, h2, h3 { color: var(--accent); margin-top: 2rem; }
+        h1 { font-size: 1.8rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        h2 { font-size: 1.5rem; }
+        p { margin-bottom: 1.5rem; text-align: justify; }
+        ul, ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--text-primary); font-weight: 700; }
+        .highlight-box {
+            background: var(--code-bg);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+
+        /* --- HIDE CONTENT FEATURE --- */
+        /* Class added to body to hide text */
+        body.hide-mode .hideable-content {
+            display: none !important;
+        }
+        body.hide-mode h2::after {
+            content: " (Tap header to reveal)";
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: normal;
+            display: block;
+            margin-top: 0.5rem;
+        }
+        /* Make headers clickable in hide mode */
+        body.hide-mode h2 {
+            cursor: pointer;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        /* Temporary reveal on click in hide mode */
+        body.hide-mode h2:hover + .hideable-content, 
+        body.hide-mode h2:focus + .hideable-content {
+            display: block !important;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+        /* --- INTERACTIVE FEATURES --- */
+
+        /* Tap-to-Reveal */
+        .reveal-container {
+            margin: 1.5rem 0;
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .reveal-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: none;
+            color: var(--accent);
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+        }
+        .reveal-btn:hover { background: var(--code-bg); }
+        .reveal-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s;
+            background: var(--bg-primary);
+        }
+        .reveal-content.open {
+            padding: 1.5rem;
+            max-height: 1000px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Smart Math & Calculator */
+        .smart-math-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+        .calc-input-group { margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        .calc-input-group label { font-size: 0.9rem; }
+        .calc-input-group input { padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary); }
+        .calc-result { font-weight: bold; color: var(--accent); font-size: 1.2rem; margin-top: 1rem; text-align: center; }
+
+        /* Line Counter */
+        .lined-text {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 4px;
+            position: relative;
+            counter-reset: line;
+        }
+        .lined-text p { 
+            margin: 0; 
+            padding-left: 2rem; 
+            position: relative; 
+            line-height: 1.8;
+            text-align: left;
+        }
+        .lined-text p::before {
+            counter-increment: line;
+            content: counter(line);
+            position: absolute;
+            left: 0;
+            color: var(--text-secondary);
+            font-weight: bold;
+            width: 1.5rem;
+            text-align: right;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: var(--code-bg);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.2s;
+        }
+
+        /* Timer Widget */
+        .timer-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid var(--accent);
+            z-index: 900;
+        }
+        .timer-display { font-family: monospace; font-size: 1.2rem; font-weight: bold; min-width: 60px; text-align: center; }
+
+        /* Focus Mode */
+        body.focus-mode header, 
+        body.focus-mode .controls-bar, 
+        body.focus-mode aside, 
+        body.focus-mode .timer-widget {
+            display: none !important;
+        }
+        body.focus-mode .container { display: block; }
+        body.focus-mode main { max-width: 800px; margin: 0 auto; background: #1a1a1a; color: #e0e0e0; padding: 3rem; min-height: 100vh; }
+        body.focus-mode { background: #1a1a1a; }
+        .exit-focus {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 2000;
+            display: none;
+        }
+        body.focus-mode .exit-focus { display: block; }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+
+        /* Tablet Styles */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            aside { width: 220px; }
+            main { padding: 1.5rem; }
+            .lightning-title { font-size: 2rem; }
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            
+            /* Sidebar becomes an off-canvas menu */
+            aside {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 2000;
+                width: 280px;
+                transform: translateX(-100%); /* Hidden by default */
+                box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+            }
+            aside.active { transform: translateX(0); }
+            
+            /* Show Hamburger */
+            .hamburger { display: block; }
+            
+            /* Overlay for sidebar */
+            .sidebar-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: 1500;
+                display: none;
+            }
+            .sidebar-overlay.active { display: block; }
+
+            main { padding: 1rem; width: 100%; }
+            .lightning-title { font-size: 1.8rem; }
+            
+            /* Adjust Controls bar for small screens */
+            .controls-bar { gap: 0.25rem; justify-content: space-between; overflow-x: auto; }
+            .btn span { display: none; } /* Hide text on buttons, show only icons on very small screens if needed, or wrap */
+            .btn { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+
+            /* Timer Widget adjustment */
+            .timer-widget { 
+                bottom: 1rem; 
+                right: 1rem; 
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Scroll Progress -->
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <header>
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <div class="lightning-title">DRUG SKILLS</div>
+        <div>Prepared By: <span class="rgb-author">AMER ALSHRIF</span></div>
+    </header>
+
+    <div class="controls-bar">
+        <button class="btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+        <button class="btn" onclick="toggleFocus()" id="focusBtn">👁</button>
+        <button class="btn" onclick="toggleHideContent()" id="hideBtn">👁‍🗨 Hide Text</button>
+        <button class="btn" onclick="toggleSmartMath()">🧮 Math</button>
+        <button class="btn" onclick="toggleLineCounter()"># Lines</button>
+        <button class="btn" onclick="resetTimer()">⏱ Reset</button>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Sidebar -->
+        <aside id="sidebar">
+            <nav>
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#lec8-intro" class="nav-link" onclick="closeSidebar()">Lecture 8: BSA & Pediatric</a></li>
+                    <li><a href="#lec8-bsa" class="nav-link" onclick="closeSidebar()">BSA Formula</a></li>
+                    <li><a href="#lec8-iv" class="nav-link" onclick="closeSidebar()">Volumetric Sets</a></li>
+                    <li><a href="#lec9-intro" class="nav-link" onclick="closeSidebar()">Lecture 9: IV Part 1</a></li>
+                    <li><a href="#lec9-solutions" class="nav-link" onclick="closeSidebar()">IV Solutions</a></li>
+                    <li><a href="#lec9-flow" class="nav-link" onclick="closeSidebar()">IV Flow Rates</a></li>
+                    <li><a href="#lec10-intro" class="nav-link" onclick="closeSidebar()">Lecture 10: IV Part 2</a></li>
+                    <li><a href="#lec10-manual" class="nav-link" onclick="closeSidebar()">Manual Flow</a></li>
+                    <li><a href="#lec11-intro" class="nav-link" onclick="closeSidebar()">Lecture 11: Advanced IV</a></li>
+                    <li><a href="#lec11-heparin" class="nav-link" onclick="closeSidebar()">Heparin Protocols</a></li>
+                    <li><a href="#lec11-critical" class="nav-link" onclick="closeSidebar()">Critical Care</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main id="mainContent">
+            <button class="btn exit-focus" onclick="toggleFocus()">❌ Exit Focus Mode</button>
+
+            <!-- SMART MATH TOOL -->
+            <div id="smartMathPanel" class="smart-math-panel" style="display:none;">
+                <h3>🧮 Smart Math Helper</h3>
+                <p>Select a calculator based on lecture content:</p>
+                
+                <div style="display:flex; gap:10px; margin-bottom:1rem; flex-wrap:wrap;">
+                    <button class="btn active" onclick="switchCalc('bsa')">BSA</button>
+                    <button class="btn" onclick="switchCalc('flow')">Flow (mL/h)</button>
+                    <button class="btn" onclick="switchCalc('drop')">Drop (gtt/min)</button>
+                </div>
+
+                <!-- BSA Calculator -->
+                <div id="calc-bsa">
+                    <h4>BSA (Mosteller Formula)</h4>
+                    <div class="calc-input-group">
+                        <label>Weight (kg):</label>
+                        <input type="number" id="bsa-kg" placeholder="e.g. 23">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Height (cm):</label>
+                        <input type="number" id="bsa-cm" placeholder="e.g. 126">
+                    </div>
+                    <button class="btn" onclick="calcBSA()">Calculate</button>
+                    <div class="calc-result" id="res-bsa">Result: -- m²</div>
+                </div>
+
+                <!-- Flow Rate Calculator -->
+                <div id="calc-flow" style="display:none;">
+                    <h4>IV Flow Rate (mL/h)</h4>
+                    <div class="calc-input-group">
+                        <label>Volume (mL):</label>
+                        <input type="number" id="flow-vol" placeholder="e.g. 1000">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Time (hours):</label>
+                        <input type="number" id="flow-time" placeholder="e.g. 8">
+                    </div>
+                    <button class="btn" onclick="calcFlow()">Calculate</button>
+                    <div class="calc-result" id="res-flow">Result: -- mL/h</div>
+                </div>
+
+                <!-- Drop Rate Calculator -->
+                <div id="calc-drop" style="display:none;">
+                    <h4>Drop Rate (gtt/min)</h4>
+                    <div class="calc-input-group">
+                        <label>Volume (mL):</label>
+                        <input type="number" id="drop-vol" placeholder="e.g. 100">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Time (min):</label>
+                        <input type="number" id="drop-time" placeholder="e.g. 60">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Drop Factor:</label>
+                        <input type="number" id="drop-factor" placeholder="10, 15, 20, 60">
+                    </div>
+                    <button class="btn" onclick="calcDrop()">Calculate</button>
+                    <div class="calc-result" id="res-drop">Result: -- gtt/min</div>
+                </div>
+            </div>
+
+            <!-- LECTURE 8 -->
+            <section id="lec8-intro">
+                <h1>Lecture 8: Body Surface Area and Advanced Pediatric Calculations</h1>
+                <div class="hideable-content">
+                    <p><strong>Learning Objectives:</strong> At the end of this lecture, the students will be able to determine BSA using formulas/nomograms, calculate safe drug amounts based on BSA, calculate intermittent IV meds with volumetric sets, dilution limits, and pediatric maintenance fluids.</p>
+                </div>
+            </section>
+
+            <section id="lec8-bsa">
+                <h2>Body Surface Area (BSA) Method</h2>
+                <div class="hideable-content">
+                    <div class="highlight-box">
+                        <p><strong>Formula:</strong> Use this formula to calculate BSA in m² based on metric measurement:</p>
+                        <div class="lined-text">
+                            <p>BSA (m²) = √[(Weight in kg × Height in cm) / 3600]</p>
+                        </div>
+                    </div>
+                    
+                    <h3>BSA Dosage Calculations</h3>
+                    <p>To verify safe pediatric dosage based on BSA:</p>
+                    <ol>
+                        <li>Determine the BSA in m².</li>
+                        <li>Calculate safe dosage: Recommended (mg/m²) × m².</li>
+                        <li>Compare ordered vs. recommended.</li>
+                    </ol>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example 1: Vincristine Calculation <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <p><strong>Scenario:</strong> Child is 126 cm, 23 kg. Order: Vincristine 1.8 mg IV. Recommended: 2 mg/m².</p>
+                        <p><strong>Step 1:</strong> Calculate BSA using formula or nomogram. Let's assume BSA ≈ 0.9 m².</p>
+                        <p><strong>Step 2:</strong> Calculate recommended dosage: 2 mg/m² × 0.9 m² = 1.8 mg.</p>
+                        <p><strong>Conclusion:</strong> The order is 1.8 mg. Recommended is 1.8 mg. The dosage is <strong>SAFE</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example 2: Adult Dose to Pediatric <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <p><strong>Scenario:</strong> Child's BSA is 0.36 m². Normal adult dose is 250 mg.</p>
+                        <div class="lined-text">
+                            <p>Child's Dose = (Child's BSA / 1.7) × Adult Dose</p>
+                            <p>Child's Dose = (0.36 / 1.7) × 250 mg</p>
+                            <p>Child's Dose = 0.21 × 250 mg = 52.9 mg</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lec8-iv">
+                <h2>Pediatric Volumetric Control Sets</h2>
+                <div class="hideable-content">
+                    <p>Used to administer hourly fluids and intermittent IV medications to children. The fluid chamber holds 100 to 150 mL. <strong>Important:</strong> The IV bag acts only as a reservoir.</p>
+                    
+                    <h3>Maintenance Fluids Calculation</h3>
+                    <div class="highlight-box">
+                        <strong>Rule:</strong>
+                        <ul>
+                            <li>100 mL/kg/day for first 10 kg</li>
+                            <li>50 mL/kg/day for next 10 kg</li>
+                            <li>20 mL/kg/day for each kg above 20 kg</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example: Maintenance for 24kg child <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <div class="lined-text">
+                            <p>First 10 kg: 10 × 100 = 1000 mL</p>
+                            <p>Next 10 kg: 10 × 50 = 500 mL</p>
+                            <p>Remaining 4 kg (24-20): 4 × 20 = 80 mL</p>
+                            <p>Total Daily: 1000 + 500 + 80 = 1580 mL/day</p>
+                            <p>Hourly Rate: 1580 / 24 = 65.8 mL/h</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- LECTURE 9 -->
+            <section id="lec9-intro">
+                <h1>Lecture 9: Basic Intravenous Drug Calculation (Part 1)</h1>
+                <div class="hideable-content">
+                    <p><strong>Learning Objectives:</strong> Identify IV solutions, calculate components, calculate mL/h, and recognize calibration (drop factor).</p>
+                </div>
+            </section>
+
+            <section id="lec9-solutions">
+                <h2>IV Solutions</h2>
+                <div class="hideable-content">
+                    <p>Solution strength expressed as % indicates X g per 100 mL.</p>
+                    <ul>
+                        <li><strong>D5W:</strong> Dextrose 5% (5 g dextrose per 100 mL).</li>
+                        <li><strong>D5NS:</strong> 5% Dextrose in 0.9% Normal Saline.</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <p><strong>Calculating Solute:</strong></p>
+                        <div class="lined-text">
+                            <p>Order: D5W 1000 mL</p>
+                            <p>Amount Dextrose = (5 g / 100 mL) × 1000 mL = 50 g</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lec9-flow">
+                <h2>Calculating Flow Rates (mL/h)</h2>
+                <div class="hideable-content">
+                    <p>When using an electronic infusion pump, calculate mL/h.</p>
+                    <div class="lined-text">
+                        <p>Formula: Total Volume (mL) / Total Time (h) = Rate (mL/h)</p>
+                    </div>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example: D5W 250 mL over 2 hours <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <div class="lined-text">
+                            <p>Rate = 250 mL / 2 h</p>
+                            <p>Rate = 125 mL/h</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- LECTURE 10 -->
+            <section id="lec10-intro">
+                <h1>Lecture 10: Basic Intravenous Drug Calculation (Part 2)</h1>
+                <div class="hideable-content">
+                    <p><strong>Learning Objectives:</strong> Calculate gtt/min, shortcut method, recalculate off-schedule rates, and direct IV rates.</p>
+                </div>
+            </section>
+
+            <section id="lec10-manual">
+                <h2>Calculating Flow Rates (gtt/min)</h2>
+                <div class="hideable-content">
+                    <p>For manually regulated (gravity) IVs.</p>
+                    <div class="highlight-box">
+                        <strong>Formula Method:</strong><br>
+                        <div class="lined-text">
+                            <p>Rate (gtt/min) = (Volume (mL) × Drop Factor (gtt/mL)) / Time (min)</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>Shortcut Method:</strong><br>
+                        <p>Use when rate is already in mL/h.</p>
+                        <div class="lined-text">
+                            <p>Rate (gtt/min) = (mL/h) / Drop Factor Constant</p>
+                            <p>Constants: 60/60=1, 60/15=4, 60/20=3, 60/10=6</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example: 125 mL/h with 10 gtt/mL tubing <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <div class="lined-text">
+                            <p>Formula: (125 × 10) / 60 = 1250 / 60 = 20.8 ≈ 21 gtt/min</p>
+                            <p>Shortcut: Constant for 10 is 6.</p>
+                            <p>Rate = 125 / 6 = 20.8 ≈ 21 gtt/min</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr>
+
+            <!-- LECTURE 11 -->
+            <section id="lec11-intro">
+                <h1>Lecture 11: Advanced Adult Intravenous Calculations</h1>
+                <div class="hideable-content">
+                    <p><strong>Critical Care & Clinical Protocols:</strong> Initiating high-alert infusions (Heparin, Insulin) using formula protocols.</p>
+                </div>
+            </section>
+
+            <section id="lec11-heparin">
+                <h2>Heparin Sodium Protocol</h2>
+                <div class="hideable-content">
+                    <p>Three sequential actions: Bolus, Continuous Infusion, Rebolus/Adjust based on aPTT.</p>
+                    <ul>
+                        <li><strong>Bolus:</strong> 80 units/kg</li>
+                        <li><strong>Infusion:</strong> 18 units/kg/hr</li>
+                    </ul>
+                </div>
+
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example: Patient 50kg. Initial Setup. <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <p><strong>Bolus:</strong> 80 × 50 = 4000 units.</p>
+                        <p><strong>Infusion Rate:</strong> 18 × 50 = 900 units/hr.</p>
+                        <p><strong>Pump Setting (mL/h):</strong> If supply is 25,000 units in 250 mL (100 units/mL):</p>
+                        <div class="lined-text">
+                            <p>Rate (mL/h) = 900 units/hr / 100 units/mL = 9 mL/h</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="lec11-critical">
+                <h2>Critical Care Calculations</h2>
+                <div class="hideable-content">
+                    <p>Medications ordered per minute (e.g., Dopamine, Lidocaine).</p>
+                    <div class="lined-text">
+                        <p>Step 1: Desired dose per minute (mcg/kg/min × kg)</p>
+                        <p>Step 2: Volume per minute (Desired dose / Concentration)</p>
+                        <p>Step 3: mL/h (Volume per minute × 60)</p>
+                    </div>
+                </div>
+                
+                <div class="reveal-container hideable-content">
+                    <button class="reveal-btn">Example: Lidocaine 2 mg/min. Supply 2g in 500mL. <span>👉 Tap to Reveal</span></button>
+                    <div class="reveal-content">
+                        <p><strong>Concentration:</strong> 2,000 mg / 500 mL = 4 mg/mL.</p>
+                        <div class="lined-text">
+                            <p>Step 1: Desired = 2 mg/min.</p>
+                            <p>Step 2: Vol/min = 2 mg/min / 4 mg/mL = 0.5 mL/min.</p>
+                            <p>Step 3: mL/h = 0.5 × 60 = 30 mL/h.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <br><br>
+            <p class="hideable-content"><em>Student Practice: Review Chapters 12 & 13.</em></p>
+        </main>
+    </div>
+
+    <!-- Study Timer -->
+    <div class="timer-widget">
+        <span>Session:</span>
+        <span id="timerDisplay" class="timer-display">00:00</span>
+        <button class="btn" style="padding:0.2rem 0.5rem; font-size:0.8rem;" onclick="toggleTimer()" id="timerToggleBtn">Start</button>
+    </div>
+
+    <script>
+        /* --- THEME TOGGLE --- */
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                btn.innerHTML = '🌙';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                btn.innerHTML = '☀';
+            }
+        }
+
+        /* --- FOCUS MODE --- */
+        function toggleFocus() {
+            document.body.classList.toggle('focus-mode');
+        }
+
+        /* --- HIDE CONTENT ROLE --- */
+        function toggleHideContent() {
+            document.body.classList.toggle('hide-mode');
+            const btn = document.getElementById('hideBtn');
+            if(document.body.classList.contains('hide-mode')){
+                btn.innerHTML = '👁 Show Text';
+                btn.classList.add('active');
+            } else {
+                btn.innerHTML = '👁‍🗨 Hide Text';
+                btn.classList.remove('active');
+            }
+        }
+
+        /* --- RESPONSIVE SIDEBAR --- */
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        /* --- PROGRESS TRACKING --- */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            // Update Active Link
+            const sections = document.querySelectorAll("section");
+            const navLinks = document.querySelectorAll(".nav-link");
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach((li) => {
+                li.classList.remove("active-link");
+                if (li.getAttribute("href").includes(current)) {
+                    li.classList.add("active-link");
+                }
+            });
+        });
+
+        /* --- TAP TO REVEAL --- */
+        document.querySelectorAll('.reveal-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                content.classList.toggle('open');
+                const span = button.querySelector('span');
+                if(span) span.innerText = content.classList.contains('open') ? '👉 Tap to Hide' : '👉 Tap to Reveal';
+            });
+        });
+
+        /* --- LINE COUNTER --- */
+        let lineCounterEnabled = false;
+        function toggleLineCounter() {
+            lineCounterEnabled = !lineCounterEnabled;
+            const linedDivs = document.querySelectorAll('.lined-text');
+            linedDivs.forEach(div => {
+                div.style.counterReset = lineCounterEnabled ? 'line' : 'none';
+                div.querySelectorAll('p').forEach(p => {
+                    p.style.paddingLeft = lineCounterEnabled ? '2rem' : '0';
+                });
+            });
+        }
+
+        /* --- STUDY TIMER --- */
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+        
+        function updateTimerDisplay() {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${hrs.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerToggleBtn');
+            if(isRunning) {
+                clearInterval(timerInterval);
+                btn.innerText = "Start";
+                isRunning = false;
+            } else {
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    updateTimerDisplay();
+                }, 1000);
+                btn.innerText = "Pause";
+                isRunning = true;
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            seconds = 0;
+            updateTimerDisplay();
+            document.getElementById('timerToggleBtn').innerText = "Start";
+        }
+
+        /* --- SMART MATH --- */
+        function toggleSmartMath() {
+            const panel = document.getElementById('smartMathPanel');
+            panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+            panel.scrollIntoView({behavior: "smooth"});
+        }
+
+        function switchCalc(type) {
+            document.querySelectorAll('[id^="calc-"]').forEach(el => el.style.display = 'none');
+            document.getElementById('calc-' + type).style.display = 'block';
+            
+            const btns = document.querySelectorAll('.smart-math-panel .btn');
+            btns.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function calcBSA() {
+            const kg = parseFloat(document.getElementById('bsa-kg').value);
+            const cm = parseFloat(document.getElementById('bsa-cm').value);
+            if(kg && cm) {
+                const bsa = Math.sqrt((kg * cm) / 3600);
+                document.getElementById('res-bsa').innerText = `Result: ${bsa.toFixed(2)} m²`;
+            } else {
+                alert("Please enter valid weight and height.");
+            }
+        }
+
+        function calcFlow() {
+            const vol = parseFloat(document.getElementById('flow-vol').value);
+            const time = parseFloat(document.getElementById('flow-time').value);
+            if(vol && time) {
+                const rate = vol / time;
+                document.getElementById('res-flow').innerText = `Result: ${rate.toFixed(1)} mL/h`;
+            }
+        }
+
+        function calcDrop() {
+            const vol = parseFloat(document.getElementById('drop-vol').value);
+            const time = parseFloat(document.getElementById('drop-time').value);
+            const df = parseFloat(document.getElementById('drop-factor').value);
+            if(vol && time && df) {
+                const gtt = (vol * df) / time;
+                document.getElementById('res-drop').innerText = `Result: ${Math.round(gtt)} gtt/min`;
+            }
+        }
+    </script>
+</body>
+</html>
